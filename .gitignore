@@ -1,0 +1,85 @@
+############################
+# Build results
+############################
+bin/
+obj/
+[Bb]uild/
+[Bb]uild[Ll]og.*
+
+############################
+# Visual Studio
+############################
+.vs/
+*.user
+*.userosscache
+*.suo
+*.rsuser
+*.VC.db
+*.VC.VC.opendb
+
+############################
+# Rider / JetBrains
+############################
+.idea/
+*.sln.iml
+
+############################
+# VS Code
+############################
+.vscode/
+
+############################
+# ASP.NET Core
+############################
+appsettings.Development.json
+appsettings.Local.json
+*.db
+*.db-shm
+*.db-wal
+
+############################
+# Logs
+############################
+*.log
+logs/
+
+############################
+# Publish output
+############################
+publish/
+wwwroot/lib/
+
+############################
+# OS generated
+############################
+.DS_Store
+Thumbs.db
+ehthumbs.db
+
+############################
+# NuGet
+############################
+packages/
+*.nupkg
+.nuget/
+.nuget/packages/
+
+############################
+# Secrets
+############################
+secrets.json
+*.key
+*.pfx
+
+############################
+# Test results
+############################
+TestResults/
+coverage/
+coverage.xml
+
+############################
+# Others
+############################
+*.cache
+*.tmp
