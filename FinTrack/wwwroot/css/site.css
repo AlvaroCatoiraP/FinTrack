@@ -19,6 +19,20 @@ html {
 
 body {
   margin-bottom: 60px;
+  background: #f6f7fb;
+}
+
+.card {
+  border: 0;
+  border-radius: 1rem;
+}
+
+.card-header {
+  background: transparent;
+}
+
+.table thead th {
+  white-space: nowrap;
 }
 
 .form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {

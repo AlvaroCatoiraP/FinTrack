@@ -1,0 +1,106 @@
+﻿@model FinTrack.ViewModels.HomeDashboardVM
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-2 mb-4">
+    <div>
+        <h1 class="h3 mb-1">FinTrack</h1>
+        <div class="text-muted">Suivi simple de tes revenus et dépenses.</div>
+    </div>
+
+    <div class="d-flex gap-2">
+        <a class="btn btn-outline-danger" asp-controller="Expenses" asp-action="Create">+ Dépense</a>
+        <a class="btn btn-outline-success" asp-controller="Incomes" asp-action="Create">+ Revenu</a>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="text-muted small">Revenus (mois)</div>
+                <div class="display-6">@Model.TotalRevenus.ToString("0.00") €</div>
+                <a class="btn btn-sm btn-outline-success mt-2" asp-controller="Incomes" asp-action="Index" asp-route-year="@Model.Year" asp-route-month="@Model.Month">Voir</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="text-muted small">Dépenses (mois)</div>
+                <div class="display-6">@Model.TotalDepenses.ToString("0.00") €</div>
+                <a class="btn btn-sm btn-outline-danger mt-2" asp-controller="Expenses" asp-action="Index" asp-route-year="@Model.Year" asp-route-month="@Model.Month">Voir</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="text-muted small">Solde (mois)</div>
+                <div class="display-6">@Model.Solde.ToString("0.00") €</div>
+                <span class="badge rounded-pill @(Model.Solde >= 0 ? "text-bg-success" : "text-bg-danger")">
+                    @(Model.Solde >= 0 ? "Positif" : "Négatif")
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header d-flex align-items-center justify-content-between">
+        <div class="fw-semibold">Dernières transactions</div>
+        <div class="text-muted small">@Model.Month/@Model.Year</div>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover mb-0 align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Catégorie</th>
+                    <th>Personne</th>
+                    <th class="text-end">Montant</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+            @if (Model.DernieresTransactions.Count == 0)
+            {
+                <tr>
+                    <td colspan="6" class="text-center text-muted py-4">Aucune transaction ce mois-ci.</td>
+                </tr>
+            }
+            else
+            {
+                foreach (var t in Model.DernieresTransactions)
+                {
+                    <tr>
+                        <td>@t.Date.ToString("dd/MM/yyyy")</td>
+                        <td>
+                            <span class="badge rounded-pill @(t.Type == FinTrack.Models.TransactionType.Revenu ? "text-bg-success" : "text-bg-danger")">
+                                @t.Type
+                            </span>
+                        </td>
+                        <td>@t.Category?.Name</td>
+                        <td>@t.Person?.Name</td>
+                        <td class="text-end">@t.Amount.ToString("0.00") €</td>
+                        <td class="text-end">
+                            @if (t.Type == FinTrack.Models.TransactionType.Revenu)
+                            {
+                                <a class="btn btn-sm btn-outline-secondary" asp-controller="Incomes" asp-action="Details" asp-route-id="@t.Id">Détails</a>
+                            }
+                            else
+                            {
+                                <a class="btn btn-sm btn-outline-secondary" asp-controller="Expenses" asp-action="Details" asp-route-id="@t.Id">Détails</a>
+                            }
+                        </td>
+                    </tr>
+                }
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

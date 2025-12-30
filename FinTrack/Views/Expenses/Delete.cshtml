@@ -1,0 +1,43 @@
+@model FinTrack.Models.Transaction
+@{
+    ViewData["Title"] = "Supprimer dépense";
+}
+
+<div class="d-flex align-items-center justify-content-between mb-4">
+    <div>
+        <h1 class="h3 mb-1">Supprimer dépense</h1>
+        <div class="text-muted">Confirmer la suppression de la dépense #@Model.Id.</div>
+    </div>
+    <a class="btn btn-outline-secondary" asp-action="Index">Annuler</a>
+</div>
+
+<div class="card shadow-sm border border-danger border-2">
+    <div class="card-body">
+        <p class="mb-3">Tu es sûr ? Cette action est <span class="fw-semibold">irréversible</span>.</p>
+
+        <ul class="list-group list-group-flush mb-3">
+            <li class="list-group-item d-flex justify-content-between">
+                <span class="text-muted">Date</span>
+                <span>@Model.Date.ToString("dd/MM/yyyy")</span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between">
+                <span class="text-muted">Montant</span>
+                <span class="fw-semibold">@Model.Amount.ToString("0.00") €</span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between">
+                <span class="text-muted">Catégorie</span>
+                <span>@Model.Category?.Name</span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between">
+                <span class="text-muted">Personne</span>
+                <span>@Model.Person?.Name</span>
+            </li>
+        </ul>
+
+        <form asp-action="Delete" method="post" class="d-flex gap-2">
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-danger">Oui, supprimer</button>
+            <a class="btn btn-outline-secondary" asp-action="Details" asp-route-id="@Model.Id">Retour</a>
+        </form>
+    </div>
+</div>
